@@ -1,0 +1,28 @@
+{
+  "name": "@ask-my-blog/core",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@ask-my-blog/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "nx": {
+    "name": "core"
+  },
+  "dependencies": {
+    "@openai/agents": "^0.23.2",
+    "gray-matter": "^4.0.3",
+    "openai": "^7.72.0",
+    "tslib": "^2.3.0",
+    "zod": "^4.6.7"
+  }
+}

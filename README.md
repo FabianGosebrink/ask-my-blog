@@ -1,109 +1,56 @@
-# New Nx Repository
+# ask-my-blog
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+Question answering over the ~128 posts of [offering.solutions](https://offering.solutions/blog/), with every answer citing the posts it is based on.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+Built with Node + TypeScript, the [OpenAI Agents SDK](https://github.com/openai/openai-agents-js) and OpenAI embeddings, in an Nx workspace. Retrieval is hand-rolled (no framework) so every step is visible and testable.
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/docs/technologies/typescript/introduction?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
-
-🚀 If you haven't connected to Nx Cloud yet, [complete your setup here](https://cloud.nx.app/get-started). Get faster builds with remote caching, distributed task execution, and self-healing CI. [See how your workspace can benefit](#nx-cloud).
-
-## Generate a library
-
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
-```
-
-## Run tasks
-
-To build the library use:
-
-```sh
-npx nx run pkg1:build
-```
-
-To run any task with Nx use:
-
-```sh
-npx nx run <project-name>:<target>
-```
-
-These targets are either [inferred automatically](https://nx.dev/docs/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/docs/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Versioning and releasing
-
-To version and release the library use
+## How it works
 
 ```
-npx nx release
+Analog Markdown ──import──▶ posts.json ──chunk──▶ chunks.json ──index──▶ index.json
+ (src/content/blog)                                               (embeddings)
+                                                                       │
+                          question ──▶ agent ──search_blog tool──▶ retrieve (cosine, top-k)
+                                         │
+                                         ▼
+                                answer with [S1] markers + validated citations
 ```
 
-Pass `--dry-run` to see what would happen without actually releasing the library.
+- **Import**: reads the site's Analog content files (YAML frontmatter + Markdown) and builds each post's public URL from date and slug. `--feed` cross-checks every URL against the live RSS feed, so citations can't point at pages that don't exist.
+- **Chunk**: splits by heading (H2/H3 path kept as metadata), targets ≤500 tokens, never splits a fenced code block, merges tiny sections, and keeps image alt text. The embedded text is prefixed with `Post title > Section > Subsection` so short sections still have context.
+- **Index**: `text-embedding-3-small`, batched. Chunks are content-hashed, so re-indexing after editing one post only embeds the changed chunks. Storage sits behind a `VectorStore` interface: a JSON file today, pgvector later.
+- **Ask**: an Agents SDK agent with one tool, `search_blog`. It may refine its query (max 3 searches), must answer only from retrieved passages, and returns structured output (`answerable`, `answer`, `citedSourceIds`). The code then checks every cited id against what was actually retrieved and reports any id that wasn't (`invalidSourceIds`), which is a grounding failure the evals will count. Retrieval caps chunks per post so one long post can't crowd out the others.
 
-[Learn more about Nx release &raquo;](https://nx.dev/docs/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Run it
 
-## Keep TypeScript project references up to date
+```bash
+npm install
+cp .env.example .env            # add OPENAI_API_KEY
 
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
-
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
-
-```sh
-npx nx sync
+npm run blog -- import --content ../offering-solutions-website/src/content/blog
+npm run blog -- chunk
+npm run blog -- index
+npm run blog -- search "signal store custom feature"     # retrieval only
+npm run blog -- ask "How do I extend the NgRx Signal Store with a custom feature?"
+npm run blog -- ask "..." --json                           # full result incl. retrieved chunks
 ```
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+Generated files go to `data/` (git-ignored).
 
-```sh
-npx nx sync:check
+## Layout
+
+| Package         | What                                                         |
+| --------------- | ------------------------------------------------------------ |
+| `packages/core` | import, chunking, embeddings, vector store, retrieval, agent |
+| `packages/cli`  | `import` / `chunk` / `index` / `search` / `ask` commands     |
+
+```bash
+npx nx run-many -t test typecheck
 ```
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
+## Roadmap
 
-## Nx Cloud
-
-Nx Cloud ensures a [fast and scalable CI](https://nx.dev/nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/docs/features/ci-features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/docs/features/ci-features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/docs/features/ci-features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/docs/features/ci-features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Set up CI (non-Github Actions CI)
-
-**Note:** This is only required if your CI provider is not GitHub Actions.
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/docs/features/ci-features?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/docs/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## 🔗 Learn More
-
-- [Nx Documentation](https://nx.dev/docs)
-- [Crafting Your Workspace Tutorial](https://nx.dev/docs/getting-started/tutorials/crafting-your-workspace)
-- [Module Boundaries](https://nx.dev/docs/features/enforce-module-boundaries)
-- [Releasing Packages](https://nx.dev/docs/features/manage-releases)
-- [Nx Plugins](https://nx.dev/docs/concepts/nx-plugins)
-- [Nx Cloud](https://nx.dev/nx-cloud)
-
-## 💬 Community
-
-Join the Nx community:
-
-- [Discord](https://go.nx.dev/community)
-- [X (Twitter)](https://twitter.com/nxdevtools)
-- [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [YouTube](https://www.youtube.com/@nxdevtools)
-- [Blog](https://nx.dev/blog)
+1. ~~Import, chunk, embed, CLI~~
+2. Angular chat UI (+ a small HTTP API over `askBlog`)
+3. Evals in CI: 30–50 questions with known source posts; retrieval hit@k / MRR, answer correctness (LLM-graded against a reference), citation validity
+4. Postgres + pgvector behind `VectorStore`
