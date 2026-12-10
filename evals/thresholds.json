@@ -1,0 +1,7 @@
+{
+  "$comment": "CI fails when a metric drops below its minimum. Start conservative, then raise to just under the measured baseline.",
+  "retrieval": {
+    "hitAt5": 0.85,
+    "mrr": 0.7
+  }
+}

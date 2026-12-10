@@ -5,7 +5,9 @@
   "scripts": {
     "blog": "tsx --conditions=@ask-my-blog/source packages/cli/src/main.ts",
     "test": "nx run-many -t test",
-    "typecheck": "nx run-many -t typecheck"
+    "typecheck": "nx run-many -t typecheck",
+    "eval:retrieval": "tsx --conditions=@ask-my-blog/source packages/evals/src/run-retrieval.ts",
+    "eval:retrieval:baseline": "tsx --conditions=@ask-my-blog/source packages/evals/src/run-retrieval.ts --embedder hashing"
   },
   "private": true,
   "devDependencies": {

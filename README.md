@@ -37,6 +37,17 @@ npm run blog -- ask "..." --json                           # full result incl. r
 
 Generated files go to `data/` (git-ignored).
 
+## Evals
+
+`evals/questions.json` holds 52 questions with the post(s) that should answer them: single-post, multi-post, German and cross-lingual (German question / English post and vice versa), plus out-of-scope questions the blog doesn't cover. Questions are phrased like a reader would ask, not copied from headings.
+
+```bash
+npm run eval:retrieval            # OpenAI embeddings, fails if below evals/thresholds.json
+npm run eval:retrieval:baseline   # lexical bag-of-words baseline, offline, no API
+```
+
+Retrieval is scored on what the agent actually sees (top 6 chunks, max 3 per post), ranked by post: hit@1/3/5, MRR and recall@5 for multi-post questions. Question embeddings are cached, so reruns cost nothing. The report (`evals/results/retrieval.md`) lists every question whose expected post wasn't ranked first. It also compares top similarity scores for in-scope and out-of-scope questions, which is the input for a refusal threshold.
+
 ## Layout
 
 | Package         | What                                                         |
@@ -51,6 +62,7 @@ npx nx run-many -t test typecheck
 ## Roadmap
 
 1. ~~Import, chunk, embed, CLI~~
-2. Angular chat UI (+ a small HTTP API over `askBlog`)
-3. Evals in CI: 30–50 questions with known source posts; retrieval hit@k / MRR, answer correctness (LLM-graded against a reference), citation validity
-4. Postgres + pgvector behind `VectorStore`
+2. ~~Retrieval evals~~ · answer evals: correctness graded by an LLM against reference answers, citation validity, refusals
+3. Evals in CI
+4. Angular chat UI (+ a small HTTP API over `askBlog`)
+5. Postgres + pgvector behind `VectorStore`

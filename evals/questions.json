@@ -1,0 +1,423 @@
+{
+  "$comment": "Retrieval eval set. 'relevant' lists post slugs that answer the question; a hit is any of them in the top k posts. Questions are phrased the way a reader would ask, not copied from headings. kind: single | multi | cross-lingual | out-of-scope (out-of-scope is skipped for retrieval scoring and used by the answer evals).",
+  "version": 1,
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can I add my own reusable functionality to an NgRx signal store, like a generic CRUD feature I can plug into several stores?",
+      "relevant": ["extending-the-ngrx-signal-store-with-a-custom-feature"]
+    },
+    {
+      "id": "q02",
+      "kind": "single",
+      "lang": "en",
+      "question": "Which RxJS operator should I use if new values must be ignored while the previous request is still running?",
+      "relevant": ["switchmap-mergemap-concatmap-exhaustmap-explained"]
+    },
+    {
+      "id": "q03",
+      "kind": "single",
+      "lang": "en",
+      "question": "What is the difference between tap and map in an observable pipe?",
+      "relevant": ["tap-map-switchmap-explained"]
+    },
+    {
+      "id": "q04",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I upgrade my Nx monorepo to a newer Angular version and fix what breaks afterwards?",
+      "relevant": ["migrating-an-angular-nx-workspace-to-v17"]
+    },
+    {
+      "id": "q05",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can I show unit test results and code coverage of my monorepo in Azure Pipelines?",
+      "relevant": [
+        "nx-and-azure-devops-integration-for-test-and-coverage-reporting"
+      ]
+    },
+    {
+      "id": "q06",
+      "kind": "single",
+      "lang": "en",
+      "question": "Every project in my workspace writes its own coverage file. How do I combine them into a single report?",
+      "relevant": [
+        "how-to-generate-unified-coverage-reports-in-an-nx-workspace"
+      ]
+    },
+    {
+      "id": "q07",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I register the NgRx store, effects and router store without NgModules?",
+      "relevant": ["migrating-angular-to-ngrx-functional-apis-and-effects"]
+    },
+    {
+      "id": "q08",
+      "kind": "single",
+      "lang": "en",
+      "question": "Is there a way to create mocks for all methods of an injected service automatically in Angular unit tests?",
+      "relevant": ["automatically-mock-your-angular-services-when-testing"]
+    },
+    {
+      "id": "q09",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I get rid of app.module and move my Angular app to standalone components, including routing?",
+      "relevant": ["migrating-to-angular-standalone-components"]
+    },
+    {
+      "id": "q10",
+      "kind": "single",
+      "lang": "en",
+      "question": "After updating Angular my forms became UntypedFormGroup. How do I move them to the typed version?",
+      "relevant": ["getting-started-with-angular-strictly-typed-reactive-forms"]
+    },
+    {
+      "id": "q11",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can I load a config.json with environment settings before my Angular app bootstraps?",
+      "relevant": [
+        "loading-configuration-before-your-angular-app-starts",
+        "configuring-angular-libraries"
+      ]
+    },
+    {
+      "id": "q12",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I replace TSLint with ESLint in an Angular CLI project?",
+      "relevant": ["adding-eslint-and-cypress-to-a-new-angular-project"]
+    },
+    {
+      "id": "q13",
+      "kind": "single",
+      "lang": "en",
+      "question": "What changed in version 12 of the angular-auth-oidc-client library?",
+      "relevant": [
+        "angular-security-lib-angular-auth-oidc-client-released-in-v12"
+      ]
+    },
+    {
+      "id": "q14",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I combine an Auth0 login with NgRx actions and effects?",
+      "relevant": ["using-auth0-in-angular-with-ngrx"]
+    },
+    {
+      "id": "q15",
+      "kind": "single",
+      "lang": "en",
+      "question": "How should I split a new Angular project into apps and libraries in an Nx workspace?",
+      "relevant": ["starting-angular-projects-with-nx"]
+    },
+    {
+      "id": "q16",
+      "kind": "single",
+      "lang": "en",
+      "question": "Why and how did you move a library's build from Travis to GitHub workflows?",
+      "relevant": ["moving-from-travisci-to-github-actions"]
+    },
+    {
+      "id": "q17",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I build and deploy a .NET web API to an Azure Web App with a GitHub workflow?",
+      "relevant": [
+        "deploy-a-net-asp-net-core-application-to-azure-with-github-actions"
+      ]
+    },
+    {
+      "id": "q18",
+      "kind": "single",
+      "lang": "en",
+      "question": "In a desktop app built with Electron and Angular, how do I catch the redirect after the user logs in at the identity server?",
+      "relevant": [
+        "securing-an-electron-app-implemented-with-angular-using-oidc-and-oauth2"
+      ]
+    },
+    {
+      "id": "q19",
+      "kind": "single",
+      "lang": "en",
+      "question": "What is the correct login flow for a hybrid mobile app built with Cordova and Angular?",
+      "relevant": [
+        "securing-a-cordova-app-implemented-with-angular-using-oidc-and-oauth2"
+      ]
+    },
+    {
+      "id": "q20",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can I upload files from an Angular app to Azure Blob Storage through my own backend?",
+      "relevant": [
+        "uploading-files-to-azure-blob-storage-with-angular-and-asp-net-core"
+      ]
+    },
+    {
+      "id": "q21",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I build a real-time todo list in C# running in the browser?",
+      "relevant": [
+        "building-a-sample-todo-app-with-signalr-using-blazor-webassembly"
+      ]
+    },
+    {
+      "id": "q22",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I check that the password and the password confirmation field are equal in a reactive form?",
+      "relevant": ["cross-field-validation-using-angular-reactive-forms"]
+    },
+    {
+      "id": "q23",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I load more items when the user scrolls to the bottom of a list, with the data kept in NgRx?",
+      "relevant": [
+        "implement-endless-scroll-with-angular-ngrx-and-asp-net-core-webapi"
+      ]
+    },
+    {
+      "id": "q24",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can I write my own code generator and share it with my team as a workspace plugin?",
+      "relevant": [
+        "creating-an-angular-schematic-and-turn-it-into-an-nx-plugin"
+      ]
+    },
+    {
+      "id": "q25",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I switch the unit tests of an existing Nx workspace from Karma to Jest?",
+      "relevant": ["migrating-an-nx-workspace-from-karma-to-jest"]
+    },
+    {
+      "id": "q26",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can an Angular library get configuration values from the application that imports it?",
+      "relevant": ["configuring-angular-libraries"]
+    },
+    {
+      "id": "q27",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can each lazy loaded feature module register its own part of the NgRx state?",
+      "relevant": ["separating-state-into-angular-modules-with-ngrx"]
+    },
+    {
+      "id": "q28",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I make sure the data is already loaded before a routed container component is displayed?",
+      "relevant": [
+        "refactoring-container-components-to-fetch-data-with-route-resolvers"
+      ]
+    },
+    {
+      "id": "q29",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can my Angular app keep working without internet and send the changes once it is back online?",
+      "relevant": ["online-and-offline-sync-with-angular-and-indexeddb"]
+    },
+    {
+      "id": "q30",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can I make one injection token act as an alias for an existing service?",
+      "relevant": [
+        "using-useclass-usefactory-usevalue-useexisting-with-treeshakeable-providers-in-angular"
+      ]
+    },
+    {
+      "id": "q31",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I run my Cypress end-to-end tests on a CI server on every push?",
+      "relevant": [
+        "running-cypress-tests-in-an-angular-project-with-travis-ci",
+        "adding-eslint-and-cypress-to-a-new-angular-project"
+      ]
+    },
+    {
+      "id": "q32",
+      "kind": "single",
+      "lang": "en",
+      "question": "How can the API tell the frontend through links which actions are allowed on a resource?",
+      "relevant": ["crud-operations-in-angular-with-asp-net-core-and-hateoas"]
+    },
+    {
+      "id": "q33",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I connect the Material table paginator to server-side paging in a .NET backend?",
+      "relevant": [
+        "using-the-angular-material-paginator-with-asp-net-core-and-angular"
+      ]
+    },
+    {
+      "id": "q34",
+      "kind": "single",
+      "lang": "en",
+      "question": "What should you have ready when you organize a community conference, and what would you do differently?",
+      "relevant": ["lessons-learnt-from-organizing-a-conference"]
+    },
+    {
+      "id": "q35",
+      "kind": "single",
+      "lang": "en",
+      "question": "Which services are missing when I register only the minimal MVC core instead of the full MVC stack?",
+      "relevant": ["the-difference-between-addmvc-and-addmvccore"]
+    },
+    {
+      "id": "q36",
+      "kind": "single",
+      "lang": "en",
+      "question": "Why should software consultants invest in people skills now that AI assistants write much of the code?",
+      "relevant": ["we-have-to-start-leading-teams"]
+    },
+    {
+      "id": "q37",
+      "kind": "single",
+      "lang": "en",
+      "question": "Should I convert every observable into a signal, and is the async pipe still useful?",
+      "relevant": ["angular-signals-vs-rxjs"]
+    },
+    {
+      "id": "q38",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do classic NgRx, the signal store and the events plugin compare for state management?",
+      "relevant": ["angular-state-management-comparison"]
+    },
+    {
+      "id": "q39",
+      "kind": "single",
+      "lang": "en",
+      "question": "How do I build my first store with withState, withComputed and withMethods?",
+      "relevant": [
+        "ngrx-signal-store-getting-started",
+        "extending-the-ngrx-signal-store-with-a-custom-feature"
+      ]
+    },
+    {
+      "id": "q40",
+      "kind": "multi",
+      "lang": "en",
+      "question": "Which articles explain how to secure an Angular app with OpenID Connect and OAuth2?",
+      "relevant": [
+        "authentication-and-authorization-with-angular-and-asp-net-core-using-oidc-and-oauth2",
+        "angular-security-lib-angular-auth-oidc-client-released-in-v12",
+        "securing-an-electron-app-implemented-with-angular-using-oidc-and-oauth2",
+        "securing-a-cordova-app-implemented-with-angular-using-oidc-and-oauth2"
+      ]
+    },
+    {
+      "id": "q41",
+      "kind": "multi",
+      "lang": "en",
+      "question": "How was the blog hosted on Azure back when it was built with Hugo?",
+      "relevant": [
+        "hosting-hugo-on-azure-with-cloudflare-azure-web-service-and-azure-blob-storage",
+        "deploy-a-hugo-static-site-to-azure-with-github-actions"
+      ]
+    },
+    {
+      "id": "q42",
+      "kind": "multi",
+      "lang": "en",
+      "question": "How do I implement the repository pattern together with a unit of work in ASP.NET?",
+      "relevant": [
+        "asp-net-mvc-generic-repositories-and-unitofwork",
+        "asp-net-unit-of-work-with-entity-framework",
+        "asp-net-repository-pattern-und-unit-of-work"
+      ]
+    },
+    {
+      "id": "q43",
+      "kind": "single",
+      "lang": "de",
+      "question": "Wie setze ich Paging mit einer ASP.NET WebAPI und AngularJS um, inklusive Gesamtanzahl der Einträge?",
+      "relevant": ["paging-in-einer-asp-net-webapi-und-angularjs"]
+    },
+    {
+      "id": "q44",
+      "kind": "single",
+      "lang": "de",
+      "question": "Wie war der erste Eindruck vom Surface Pro 3, zum Beispiel beim Akku und beim Display?",
+      "relevant": ["meine-ersten-tage-mit-dem-surface-pro-3"]
+    },
+    {
+      "id": "q45",
+      "kind": "cross-lingual",
+      "lang": "de",
+      "question": "Wie teste ich einen Angular Service, der den HttpClient verwendet, ohne echte HTTP-Aufrufe?",
+      "relevant": ["testing-an-angular-http-service"]
+    },
+    {
+      "id": "q46",
+      "kind": "cross-lingual",
+      "lang": "de",
+      "question": "Welcher RxJS Operator bricht die vorherige Anfrage ab, wenn ein neuer Wert kommt?",
+      "relevant": [
+        "switchmap-mergemap-concatmap-exhaustmap-explained",
+        "tap-map-switchmap-explained"
+      ]
+    },
+    {
+      "id": "q47",
+      "kind": "cross-lingual",
+      "lang": "en",
+      "question": "What makes a REST API more than just an API, according to the article on modern architectures for distributed systems?",
+      "relevant": [
+        "eine-rest-api-ist-mehr-als-eine-api-moderne-architekturen-fuer-verteilte-systeme",
+        "how-to-build-a-great-restful-service"
+      ]
+    },
+    {
+      "id": "x01",
+      "kind": "out-of-scope",
+      "lang": "en",
+      "question": "How do I deploy my Angular app to a Kubernetes cluster with Helm?",
+      "relevant": []
+    },
+    {
+      "id": "x02",
+      "kind": "out-of-scope",
+      "lang": "en",
+      "question": "How do Svelte stores compare to Pinia in Vue?",
+      "relevant": []
+    },
+    {
+      "id": "x03",
+      "kind": "out-of-scope",
+      "lang": "en",
+      "question": "How do I build a mobile app with Flutter?",
+      "relevant": []
+    },
+    {
+      "id": "x04",
+      "kind": "out-of-scope",
+      "lang": "en",
+      "question": "What is the best way to set up a Django REST backend?",
+      "relevant": []
+    },
+    {
+      "id": "x05",
+      "kind": "out-of-scope",
+      "lang": "de",
+      "question": "Welche Pizza bestellt Fabian am liebsten?",
+      "relevant": []
+    }
+  ]
+}
