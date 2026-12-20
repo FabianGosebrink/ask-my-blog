@@ -48,6 +48,38 @@ npm run eval:retrieval:baseline   # lexical bag-of-words baseline, offline, no A
 
 Retrieval is scored on what the agent actually sees (top 6 chunks, max 3 per post), ranked by post: hit@1/3/5, MRR and recall@5 for multi-post questions. Question embeddings are cached, so reruns cost nothing. The report (`evals/results/retrieval.md`) lists every question whose expected post wasn't ranked first. It also compares top similarity scores for in-scope and out-of-scope questions, which is the input for a refusal threshold.
 
+### Baseline (2026-12-19)
+
+|       | Keyword baseline | `text-embedding-3-small` |
+| ----- | ---------------- | ------------------------ |
+| hit@1 | 53.2%            | **93.6%**                |
+| hit@5 | 93.6%            | **100%**                 |
+| MRR   | 0.709            | **0.965**                |
+
+The closest match for an out-of-scope question (0.46) scores higher than the weakest match for an in-scope one (0.40), so a similarity cutoff alone can't decide when to refuse. The agent decides that from the retrieved text instead.
+
+## API
+
+```bash
+npm run api          # http://localhost:3000, needs OPENAI_API_KEY and data/index.json
+npm run api:bundle   # dist/deploy: main.mjs + index.json + package.json for Azure App Service
+```
+
+`POST /api/ask` with `{"question": "..."}` returns `{ answerable, answer, citations: [{ n, title, url, section }] }`, with `[1]`-style markers in the answer. `GET /health` reports the remaining daily budget.
+
+Because every question costs money, the API protects itself: a per-IP rate limit (6/min, 40/day), a global daily budget (1000 questions), at most 4 questions in flight, a 45 s timeout, a 24 h cache for repeated questions (which keeps working after the budget is used up), a 4 KB body limit and a CORS allowlist. Logs are one JSON line per request, without IP addresses; question text is only logged with `LOG_QUESTIONS=true`.
+
+| Env                                | Default                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| `OPENAI_API_KEY`                   | required                                                                 |
+| `OPENAI_MODEL`                     | Agents SDK default                                                       |
+| `ALLOWED_ORIGINS`                  | `https://offering.solutions,http://localhost:4200,http://localhost:5173` |
+| `RATE_PER_MINUTE` / `RATE_PER_DAY` | 6 / 40                                                                   |
+| `DAILY_BUDGET`                     | 1000                                                                     |
+| `MAX_CONCURRENT`                   | 4                                                                        |
+| `LOG_QUESTIONS`                    | `false`                                                                  |
+| `OPENAI_AGENTS_DISABLE_TRACING`    | unset (set to `1` to stop sending traces to the OpenAI dashboard)        |
+
 ## Layout
 
 | Package         | What                                                         |
@@ -64,5 +96,5 @@ npx nx run-many -t test typecheck
 1. ~~Import, chunk, embed, CLI~~
 2. ~~Retrieval evals~~ · answer evals: correctness graded by an LLM against reference answers, citation validity, refusals
 3. Evals in CI
-4. Angular chat UI (+ a small HTTP API over `askBlog`)
+4. ~~HTTP API~~ · "Ask my blog" page on offering.solutions · deploy to Azure
 5. Postgres + pgvector behind `VectorStore`

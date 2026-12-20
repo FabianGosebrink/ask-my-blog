@@ -11,6 +11,9 @@
     },
     {
       "path": "./packages/evals"
+    },
+    {
+      "path": "./packages/api"
     }
   ],
   "compilerOptions": {}

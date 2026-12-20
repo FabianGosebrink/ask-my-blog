@@ -1,7 +1,8 @@
 {
-  "$comment": "CI fails when a metric drops below its minimum. Start conservative, then raise to just under the measured baseline.",
+  "$comment": "CI fails when a metric drops below its minimum. Set just under the measured baseline (2026-12-19, text-embedding-3-small: hit@5 100%, MRR 0.965, recall@5 98.4%).",
   "retrieval": {
-    "hitAt5": 0.85,
-    "mrr": 0.7
+    "hitAt5": 0.95,
+    "mrr": 0.9,
+    "recallAt5": 0.9
   }
 }

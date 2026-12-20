@@ -7,7 +7,9 @@
     "test": "nx run-many -t test",
     "typecheck": "nx run-many -t typecheck",
     "eval:retrieval": "tsx --conditions=@ask-my-blog/source packages/evals/src/run-retrieval.ts",
-    "eval:retrieval:baseline": "tsx --conditions=@ask-my-blog/source packages/evals/src/run-retrieval.ts --embedder hashing"
+    "eval:retrieval:baseline": "tsx --conditions=@ask-my-blog/source packages/evals/src/run-retrieval.ts --embedder hashing",
+    "api": "tsx --conditions=@ask-my-blog/source packages/api/src/main.ts",
+    "api:bundle": "node scripts/bundle-api.mjs"
   },
   "private": true,
   "devDependencies": {
@@ -18,6 +20,7 @@
     "@swc/helpers": "0.5.18",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "~5.0.1",
+    "esbuild": "^0.28.2",
     "nx": "24.1.0",
     "prettier": "^3.8.1",
     "tslib": "^2.3.0",

@@ -1,0 +1,27 @@
+{
+  "name": "@ask-my-blog/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@ask-my-blog/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "nx": {
+    "name": "api"
+  },
+  "dependencies": {
+    "@ask-my-blog/core": "^0.0.1",
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.3",
+    "tslib": "^2.3.0"
+  }
+}
