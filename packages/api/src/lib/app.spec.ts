@@ -62,6 +62,21 @@ describe('POST /api/ask', () => {
     expect(await res.json()).toEqual(answerFor('How do signals work?'));
   });
 
+  it('answers only callers with the token when one is set', async () => {
+    const { app, calls } = setup({ token: 'secret' });
+    const ask = (headers: Record<string, string>) =>
+      app.request('/api/ask', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify({ question: 'How do signals work?' }),
+      });
+    expect((await ask({})).status).toBe(401);
+    expect((await ask({ 'x-ask-token': 'wrong' })).status).toBe(401);
+    expect(calls()).toBe(0);
+    expect((await ask({ 'x-ask-token': 'secret' })).status).toBe(200);
+    expect((await app.request('/health')).status).toBe(200);
+  });
+
   it('does not allow other origins', async () => {
     const { ask } = setup();
     const res = await ask(

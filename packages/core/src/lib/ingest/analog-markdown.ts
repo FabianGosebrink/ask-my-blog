@@ -11,12 +11,23 @@ export interface AnalogImportOptions {
    * /blog/articles/YYYY/MM/DD/<slug>/
    */
   pathFor?: (slug: string, date: string) => string;
+  /** YYYY-MM-DD. Posts dated later are scheduled and skipped. Default: today in Swiss time, like the site. */
+  today?: string;
 }
 
 export const defaultPathFor = (slug: string, date: string): string => {
   const [y, m, d] = date.split('-');
   return `/blog/articles/${y}/${m}/${d}/${slug}/`;
 };
+
+/** YYYY-MM-DD of a moment in Swiss time, the clock the site publishes by. */
+export const swissDate = (moment: Date = new Date()): string =>
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Zurich',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(moment);
 
 /** Frontmatter dates may come back as Date objects or strings. */
 function toIsoDate(value: unknown, file: string): string {
@@ -60,18 +71,21 @@ export function parseAnalogPost(
   };
 }
 
-/** Reads every *.md file in an Analog content folder (e.g. src/content/blog). */
+/** Reads the published *.md posts of an Analog content folder (e.g. src/content/blog). */
 export async function importAnalogPosts(
   dir: string,
   options: AnalogImportOptions,
 ): Promise<Post[]> {
   const files = (await readdir(dir)).filter((f) => f.endsWith('.md')).sort();
+  const today = options.today ?? swissDate();
   const posts: Post[] = [];
   for (const file of files) {
     const source = await readFile(join(dir, file), 'utf8');
     const data = matter(source).data;
     if (data['draft'] === true || data['published'] === false) continue;
-    posts.push(parseAnalogPost(source, file, options));
+    const post = parseAnalogPost(source, file, options);
+    if (post.date > today) continue;
+    posts.push(post);
   }
   const seen = new Set<string>();
   for (const p of posts) {

@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
@@ -19,6 +19,11 @@ export type Answerer = (
 export interface ApiOptions {
   answer: Answerer;
   allowedOrigins: string[];
+  /**
+   * When set, questions need it in the X-Ask-Token header. Only the website knows it, so nobody can
+   * call the API directly with a made-up X-Forwarded-For and dodge the per-visitor limit.
+   */
+  token?: string;
   perMinute?: number;
   perDay?: number;
   dailyBudget?: number;
@@ -35,12 +40,19 @@ export const QUESTION_MIN = 3;
 export const QUESTION_MAX = 500;
 
 type ErrorCode =
+  | 'unauthorized'
   | 'invalid_question'
   | 'rate_limited'
   | 'daily_limit'
   | 'busy'
   | 'timeout'
   | 'internal';
+
+/** Compares hashes, so neither content nor length leaks through timing. */
+function sameToken(a: string, b: string): boolean {
+  const hash = (s: string) => createHash('sha256').update(s).digest();
+  return timingSafeEqual(hash(a), hash(b));
+}
 
 export function createApp(options: ApiOptions) {
   const now = options.now ?? Date.now;
@@ -83,7 +95,7 @@ export function createApp(options: ApiOptions) {
     const id = randomUUID().slice(0, 8);
     const started = now();
     const fail = (
-      status: 400 | 429 | 500 | 503 | 504,
+      status: 400 | 401 | 429 | 500 | 503 | 504,
       error: ErrorCode,
       message: string,
       extra: Record<string, unknown> = {},
@@ -98,6 +110,17 @@ export function createApp(options: ApiOptions) {
       });
       return c.json({ error, message }, status);
     };
+
+    if (
+      options.token &&
+      !sameToken(c.req.header('x-ask-token') ?? '', options.token)
+    ) {
+      return fail(
+        401,
+        'unauthorized',
+        'Please ask your question at https://offering.solutions/blog/ask/',
+      );
+    }
 
     let question: unknown;
     try {

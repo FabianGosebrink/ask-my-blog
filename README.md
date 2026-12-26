@@ -69,16 +69,17 @@ npm run api:bundle   # dist/deploy: main.mjs + index.json + package.json for Azu
 
 Because every question costs money, the API protects itself: a per-IP rate limit (6/min, 40/day), a global daily budget (1000 questions), at most 4 questions in flight, a 45 s timeout, a 24 h cache for repeated questions (which keeps working after the budget is used up), a 4 KB body limit and a CORS allowlist. Logs are one JSON line per request, without IP addresses; question text is only logged with `LOG_QUESTIONS=true`.
 
-| Env                                | Default                                                                  |
-| ---------------------------------- | ------------------------------------------------------------------------ |
-| `OPENAI_API_KEY`                   | required                                                                 |
-| `OPENAI_MODEL`                     | Agents SDK default                                                       |
-| `ALLOWED_ORIGINS`                  | `https://offering.solutions,http://localhost:4200,http://localhost:5173` |
-| `RATE_PER_MINUTE` / `RATE_PER_DAY` | 6 / 40                                                                   |
-| `DAILY_BUDGET`                     | 1000                                                                     |
-| `MAX_CONCURRENT`                   | 4                                                                        |
-| `LOG_QUESTIONS`                    | `false`                                                                  |
-| `OPENAI_AGENTS_DISABLE_TRACING`    | unset (set to `1` to stop sending traces to the OpenAI dashboard)        |
+| Env                                | Default                                                                                               |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `OPENAI_API_KEY`                   | required                                                                                              |
+| `ASK_API_TOKEN`                    | unset; when set, questions need it in the `X-Ask-Token` header (same value in the website's settings) |
+| `OPENAI_MODEL`                     | Agents SDK default                                                                                    |
+| `ALLOWED_ORIGINS`                  | `https://offering.solutions,http://localhost:4200,http://localhost:5173`                              |
+| `RATE_PER_MINUTE` / `RATE_PER_DAY` | 6 / 40                                                                                                |
+| `DAILY_BUDGET`                     | 1000                                                                                                  |
+| `MAX_CONCURRENT`                   | 4                                                                                                     |
+| `LOG_QUESTIONS`                    | `false`                                                                                               |
+| `OPENAI_AGENTS_DISABLE_TRACING`    | unset (set to `1` to stop sending traces to the OpenAI dashboard)                                     |
 
 ## Layout
 

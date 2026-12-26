@@ -52,6 +52,7 @@ async function main() {
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean),
+    token: process.env['ASK_API_TOKEN'] || undefined,
     perMinute: num('RATE_PER_MINUTE', 6),
     perDay: num('RATE_PER_DAY', 40),
     dailyBudget: num('DAILY_BUDGET', 1000),

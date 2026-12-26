@@ -1,5 +1,12 @@
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseAnalogPost } from './analog-markdown.js';
+import {
+  importAnalogPosts,
+  parseAnalogPost,
+  swissDate,
+} from './analog-markdown.js';
 import { compareWithFeed, parseRssFeed } from './feed.js';
 
 const source = `---
@@ -83,5 +90,31 @@ describe('feed check', () => {
       missingFromFeed: ['https://x.dev/b/'],
       missingFromImport: ['https://x.dev/c/'],
     });
+  });
+});
+
+describe('importAnalogPosts', () => {
+  it('skips scheduled posts until their date has come', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'amb-posts-'));
+    for (const [slug, date] of [
+      ['past', '2026-01-01'],
+      ['today', '2026-01-02'],
+      ['future', '2026-01-03'],
+    ]) {
+      await writeFile(
+        join(dir, `${slug}.md`),
+        `---\ntitle: ${slug}\nslug: ${slug}\ndate: '${date}'\n---\nText`,
+      );
+    }
+    const slugs = async (today: string) =>
+      (await importAnalogPosts(dir, { baseUrl: 'https://x.dev', today })).map(
+        (p) => p.slug,
+      );
+    expect(await slugs('2026-01-02')).toEqual(['today', 'past']);
+    expect(await slugs('2026-01-03')).toEqual(['future', 'today', 'past']);
+  });
+
+  it('uses the Swiss calendar day', () => {
+    expect(swissDate(new Date('2026-01-01T23:30:00Z'))).toBe('2026-01-02');
   });
 });
